@@ -1,0 +1,238 @@
+@reference "tailwindcss";
+
+.chat-glass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 90, 255, 0.15);
+}
+
+.chat-bubble-ai {
+  @apply bg-white text-stone-900 p-3 shadow-sm font-medium leading-tight border border-blue-50 text-sm transition-all duration-300;
+  border-radius: 1rem;
+  border-top-left-radius: 0;
+  max-width: 85%;
+  align-self: flex-start;
+}
+
+.chat-bubble-user {
+  @apply bg-[#005aff] text-white p-3 shadow-md font-medium leading-tight text-sm transition-all duration-300;
+  border-radius: 1rem;
+  border-top-right-radius: 0;
+  max-width: 85%;
+  align-self: flex-end;
+}
+
+.message-timestamp {
+  @apply text-[10px] text-stone-400 mt-1 uppercase tracking-tighter font-bold;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 90, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* Feature spacing and line alignment */
+.feature-section {
+  @apply relative py-16 px-6 md:px-20 lg:px-32;
+}
+
+.feature-content {
+  @apply max-w-7xl mx-auto grid md:grid-cols-2 gap-12 lg:gap-24 items-center relative z-10;
+}
+
+/* Typography Helpers */
+.heading-xl {
+  @apply text-4xl md:text-6xl font-black text-stone-900 tracking-tighter leading-[0.9] mb-6;
+}
+
+.text-bold-stone {
+  @apply text-xl md:text-2xl font-bold text-stone-700 leading-snug;
+}
+
+.feature-anchor-circle {
+  @apply absolute w-10 h-10 rounded-full bg-black flex items-center justify-center shadow-lg z-20 border-2 border-white transition-all duration-300;
+  /* Center on the vertical line */
+  left: 2rem; /* Matches the line on mobile */
+  top: 4rem;  /* Matches top padding of feature-section */
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .feature-anchor-circle {
+    left: 50%;
+  }
+}
+
+.line-container {
+  @apply fixed top-0 bottom-0 w-[2px] bg-stone-200/50 z-0 pointer-events-none;
+  /* Standardized mobile position: 32px from left */
+  left: 32px;
+  transform: translateX(-50%);
+}
+
+/* Hide the vertical scroll line specifically on the Join page and Static pages */
+body:has(.join-page-wrapper) .line-container,
+body:has(.static-page-wrapper) .line-container {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .line-container {
+    left: 50%;
+  }
+}
+
+.feature-anchor-text {
+  @apply text-stone-900 font-black text-2xl tracking-[0.3em] uppercase;
+}
+
+.delay-200 { animation-delay: 200ms; }
+.delay-400 { animation-delay: 400ms; }
+
+.insight-card {
+  @apply bg-stone-50 rounded-3xl p-5 border border-stone-100 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300;
+}
+
+.stat-ring {
+  @apply relative w-32 h-32 rounded-full flex items-center justify-center border-[12px] border-orange-400;
+  border-top-color: #005aff;
+  transform: rotate(-45deg);
+}
+
+.stat-ring-content {
+  @apply flex flex-col items-center;
+  transform: rotate(45deg);
+}
+
+.bar-grow {
+  @apply bg-[#005aff] rounded-full w-full origin-bottom;
+  animation: bar-grow-in 1s ease-out both;
+}
+
+@keyframes bar-grow-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+.insight-notification {
+  @apply bg-[#005aff]/5 border-l-4 border-[#005aff] p-4 rounded-r-2xl flex items-center gap-4;
+  animation: slide-in-left 0.5s ease-out forwards;
+}
+
+.map-container {
+  @apply relative w-full h-[550px] rounded-[2.5rem] border-2 border-white shadow-2xl;
+  background-color: #eeeeec;
+}
+
+.map-marker {
+  @apply absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-150 transition-transform duration-300 z-20;
+}
+
+.marker-pulse {
+  @apply absolute inset-0 rounded-full animate-ping opacity-40;
+}
+
+.facility-popup {
+  @apply absolute bottom-4 left-4 right-4 md:bottom-8 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[320px] rounded-3xl p-6 shadow-2xl z-50 border border-stone-100;
+  background-color: #eeeeec;
+  animation: popup-slide-up 0.3s ease-out forwards;
+}
+
+.loading-circle {
+  @apply absolute border-2 border-[#005aff] rounded-full;
+  animation: grow-pulse 2s infinite ease-out;
+}
+
+@keyframes grow-pulse {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+@keyframes bar-grow-in {
+  from { opacity: 0; transform: scaleY(0.6); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.mission-card {
+  @apply bg-white border border-stone-100 rounded-3xl p-4 shadow-sm hover:border-[#005aff]/30 transition-all duration-300;
+}
+
+.progress-bar-bg {
+  @apply w-full h-2 bg-stone-100 rounded-full overflow-hidden mt-2;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popup-slide-up {
+  from {
+    opacity: 0;
+    margin-top: 10px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+@keyframes widget-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.voice-call-popup {
+  @apply absolute bottom-full left-4 right-4 mb-4 bg-white rounded-3xl p-4 shadow-2xl border border-stone-100 z-50;
+  animation: popup-slide-up 0.2s ease-out forwards;
+  pointer-events: auto;
+}
