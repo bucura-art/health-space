@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     console.error("Gemini API Error Details:", errorMessage);
     return NextResponse.json(
-      { error: "Auntie is resting her voice. Please try again in a moment." },
+      { error: "Shangazi is resting her voice. Please try again in a moment." },
       { status: 500 }
     );
   }

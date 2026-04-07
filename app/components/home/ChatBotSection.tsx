@@ -24,10 +24,11 @@ const ChatBotSection = () => {
           </h2>
           <p className="text-xl md:text-2xl text-stone-700 mb-8 max-w-lg leading-snug">
             Get instant advice on mental and sexual reproductive health, 
-            in different languages including Kinyaranda.
+            in different languages including our very own language, 
+            Kinyarwanda.
           </p>
           <ul className="space-y-4 pt-2">
-            {['Get your health AI companion', 'SOS & Hotlines Recommendation', 'Kinyarwanda language support'].map((item) => (
+            {['Get your health AI companion', 'Emergency & SOS hotlines library', 'Kinyarwanda language support'].map((item) => (
               <li key={item} className="flex items-center gap-3 text-stone-900 font-bold text-lg">
                 <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-[#005aff] text-xs">✓</div>
                 {item}
@@ -49,7 +50,7 @@ const ChatBotSection = () => {
               <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-lg border-2 border-brand-blue">
                 <Image 
                   src="/images/app-logo.jpg" 
-                  alt="Auntie Avatar" 
+                  alt="Shangazi Avatar" 
                   fill 
                   sizes="40px"
                   className="object-cover" 
@@ -80,7 +81,7 @@ const ChatBotSection = () => {
                   </svg>
                 </div>
                 <div className="w-full bg-white border-2 border-blue-50 rounded-2xl py-3 pl-12 pr-14 font-medium text-sm text-stone-400">
-                  Baza shangazi..
+                  Baza shangazi...
                 </div>
                 <div className="absolute right-1.5 bg-[#005aff] text-white p-2.5 rounded-xl">
                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
