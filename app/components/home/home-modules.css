@@ -9,7 +9,7 @@
 }
 
 .chat-bubble-ai {
-  @apply bg-white text-stone-900 p-3 shadow-sm font-medium leading-tight border border-blue-50 text-sm transition-all duration-300;
+  @apply bg-white/80 text-stone-900 p-3 shadow-sm font-medium leading-tight border border-blue-50 text-sm transition-all duration-300;
   border-radius: 1rem;
   border-top-left-radius: 0;
   max-width: 85%;
@@ -17,7 +17,7 @@
 }
 
 .chat-bubble-user {
-  @apply bg-[#005aff] text-white p-3 shadow-md font-medium leading-tight text-sm transition-all duration-300;
+  @apply bg-[#005aff]/80 text-white p-3 shadow-md font-medium leading-tight text-sm transition-all duration-300;
   border-radius: 1rem;
   border-top-right-radius: 0;
   max-width: 85%;
